@@ -46,21 +46,27 @@ Six looks, written as an OBS plugin. Each has a matching sound, from a warbling 
 | `!skip` | Votes to skip the song |
 | `!song` | Names the current song |
 
-With **channel points**, viewers on Twitch switch on a picture filter or voice effect for a short time. If something fails, they get their points back.
+With **channel points**, viewers on Twitch switch on a picture filter or voice effect for a short time:
+- **The filter hits the streamer too.** It covers the real main monitor on top of the running game and is visible on stream at the same time, without being applied twice.
+- **Everyone sees who did it.** An alert appears on stream, and a voice tells the streamer on the headphones.
+- **Filters the streamer picks** stay on stream only. Their own monitor remains untouched.
+- **If something fails,** viewers get their points back.
 
 ### Control without leaving the game
 Each of these can be switched on and off separately:
 - **Voice control:** “Computer, Pause” changes the scene, “Computer, nächster Song” skips the song. A command only counts if it is the whole sentence, so normal talk triggers nothing.
 - **Captions:** speech is sent to Twitch as optional captions, the picture itself stays the same.
 - **Chat in your ear:** a voice reads out questions and new viewers, on the headphones only.
-- **Scene follows the game:** when a game starts, OBS switches from the desktop to the game, and back afterwards.
+- **Scene follows the game:** when a game starts, OBS switches from the desktop to the game, and back afterwards. If you switch to the desktop yourself, it stays there.
 
 Speech recognition and announcements run on your own PC, without a cloud. No recordings are kept for this.
 
 ### Fewer mishaps
 - **One click** starts Twitch and YouTube together. If YouTube fails, Twitch keeps running.
 - **Start check and dress rehearsal** test logins, sources, sound and a short recording before the stream.
+- **Against YouTube hiccups:** the program creates the broadcast before the first frame arrives. If YouTube still gets stuck, it reconnects by itself.
 - **Watchdog:** if an overlay hangs during the stream, the program reloads it.
+- **HDR lock:** HDR is switched off when the stream starts and back on afterwards, so colors look right on stream.
 - **Panic button:** instant break scene, everything except music muted.
 - **Privacy guard:** password managers, messengers, notifications and other sensitive windows stay visible on the monitor but are missing from every screen capture.
 - **Chapter marks** for the YouTube description are created along the way.
@@ -102,19 +108,20 @@ flowchart LR
 | OBS plugins | C and C++: second stream output, picture and sound filters, Qt control panel |
 | Control | obs-websocket |
 | Speech | Parakeet and Silero via sherpa-onnx, Piper for announcements, all local on the CPU |
-| Privacy guard | KWin script |
+| Monitor | KWin effect in C++ for redeemed filters, KWin script for the privacy guard |
 | System | Linux, KDE Plasma on Wayland |
 
-That is about 9,400 lines of custom code plus more than 300 automated checks. The tests run against simulated services and an invisible second OBS, and never go live.
+That is about 10,000 lines of custom code plus more than 300 automated checks. The tests run against simulated services and an invisible second OBS, and never go live.
 
 ## What I learned
 - **Browser docks in OBS** do not work on Wayland, so the control panel is a Qt plugin of its own.
 - **Do not rely on feedback:** after hours, OBS pages sometimes stopped answering. The server now runs the alert timing itself.
+- **Measure instead of guessing:** games looked far too bright in OBS. A simple test cube showed that a brightness curve was applied twice. A small filter now removes the extra one.
 - **Less is more:** two finished demos, a monster hunt for the chat and a 3D room as a backdrop, were left out because they would have cluttered the picture.
 - **YouTube deletes what you leave out:** changing only the title would otherwise wipe description and tags.
 
 ## Status
-A private hobby project, created in late December 2026 and used in streams lasting several hours. The newest parts, including channel points, voice control, captions and the privacy guard, are tested automatically but not yet in a real stream.
+A private hobby project, created in late December 2026 and used in streams lasting several hours. Channel points and the automatic YouTube reconnect have been through their first real stream. Voice control, captions and the privacy guard are tested but not yet proven live, and so are the newest parts: the filter on the streamer's own monitor, the alert and announcement for redemptions, the YouTube broadcast created in advance, and the HDR lock.
 
 Developed with the help of [Claude Code](https://claude.com/claude-code).
 

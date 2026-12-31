@@ -46,21 +46,27 @@ Sechs Looks, geschrieben als OBS-Plugin. Jeder hat einen passenden Klang, vom le
 | `!skip` | Stimmt über das Überspringen ab |
 | `!song` | Nennt das laufende Lied |
 
-Mit **Kanalpunkten** schalten Zuschauer auf Twitch für kurze Zeit einen Bildfilter oder einen Stimmeffekt ein. Klappt etwas nicht, bekommen sie die Punkte zurück.
+Mit **Kanalpunkten** schalten Zuschauer auf Twitch für kurze Zeit einen Bildfilter oder einen Stimmeffekt ein:
+- **Der Filter trifft auch den Streamer.** Er liegt auf dem echten Hauptbildschirm über dem laufenden Spiel und ist zugleich im Stream zu sehen, ohne sich zu verdoppeln.
+- **Jeder sieht, wer es war.** Im Stream erscheint ein Alert, und eine Stimme sagt es dem Streamer auf dem Kopfhörer.
+- **Selbst gewählte Filter** bleiben dagegen nur im Stream. Der eigene Bildschirm bleibt frei.
+- **Klappt etwas nicht,** gehen die Punkte zurück.
 
 ### Steuern, ohne das Spiel zu verlassen
 Jede dieser Funktionen lässt sich einzeln ein- und ausschalten:
 - **Sprachsteuerung:** „Computer, Pause“ wechselt die Szene, „Computer, nächster Song“ das Lied. Befehle gelten nur, wenn der ganze Satz einer ist, damit normales Reden nichts auslöst.
 - **Untertitel:** Gesprochenes geht als zuschaltbare Untertitel an Twitch, im Bild ändert sich nichts.
 - **Chat im Ohr:** Eine Stimme liest Fragen und neue Zuschauer vor, nur auf dem Kopfhörer.
-- **Szene folgt dem Spiel:** Startet ein Spiel, wechselt OBS vom Desktop zum Spiel und danach zurück.
+- **Szene folgt dem Spiel:** Startet ein Spiel, wechselt OBS vom Desktop zum Spiel und danach zurück. Wer selbst zum Desktop wechselt, bleibt dort.
 
 Spracherkennung und Ansagen laufen auf dem eigenen PC, ohne Cloud. Aufnahmen werden dafür nicht gespeichert.
 
 ### Weniger Pannen
 - **Ein Klick** startet Twitch und YouTube zusammen. Fällt YouTube aus, läuft Twitch weiter.
 - **Startcheck und Generalprobe** prüfen vor dem Stream Anmeldungen, Quellen, Ton und eine kurze Probeaufnahme.
+- **Gegen Hänger bei YouTube:** Das Programm legt die Sendung an, bevor das erste Bild ankommt. Bleibt YouTube trotzdem hängen, verbindet es von selbst neu.
 - **Aufsicht:** Hängt eine Einblendung während des Streams, lädt das Programm sie neu.
+- **HDR-Sperre:** HDR geht beim Streamstart aus und danach wieder an, damit die Farben im Stream stimmen.
 - **Panik-Knopf:** sofort Pause, alles außer Musik stumm.
 - **Privatschutz:** Passwortmanager, Messenger, Benachrichtigungen und andere heikle Fenster bleiben auf dem Monitor sichtbar, fehlen aber in jeder Bildschirmaufnahme.
 - **Kapitelmarken** für die YouTube-Beschreibung entstehen nebenbei.
@@ -102,19 +108,20 @@ flowchart LR
 | OBS-Plugins | C und C++: zweiter Stream-Ausgang, Bild- und Tonfilter, Bedienfeld in Qt |
 | Steuerung | obs-websocket |
 | Sprache | Parakeet und Silero über sherpa-onnx, Piper für die Ansagen, alles lokal auf dem Prozessor |
-| Privatschutz | KWin-Skript |
+| Bildschirm | KWin-Effekt in C++ für die eingelösten Filter, KWin-Skript für den Privatschutz |
 | System | Linux, KDE Plasma unter Wayland |
 
-Das sind rund 9.400 Zeilen eigener Code und dazu über 300 automatische Prüfungen. Die Tests laufen gegen nachgebaute Dienste und ein unsichtbares zweites OBS, sie gehen nie live.
+Das sind rund 10.000 Zeilen eigener Code und dazu über 300 automatische Prüfungen. Die Tests laufen gegen nachgebaute Dienste und ein unsichtbares zweites OBS, sie gehen nie live.
 
 ## Was ich dabei gelernt habe
 - **Browser-Docks in OBS** gehen unter Wayland nicht. Deshalb ist das Bedienfeld ein eigenes Qt-Plugin.
 - **Nicht auf Rückmeldungen verlassen:** Nach Stunden antworteten OBS-Seiten manchmal nicht mehr. Seitdem steuert der Server den Ablauf der Alerts selbst.
+- **Messen statt raten:** Spiele kamen in OBS viel zu hell an. Ein einfacher Testwürfel zeigte, dass eine Helligkeitskurve doppelt angewendet wurde. Seitdem rechnet ein kleiner Filter sie wieder heraus.
 - **Weniger ist mehr:** Zwei fertige Demos, eine Monsterjagd für den Chat und ein 3D-Zimmer als Kulisse, blieben draußen, weil sie das Bild überladen hätten.
 - **YouTube löscht, was man nicht mitschickt:** Wer nur den Titel ändert, verliert sonst Beschreibung und Tags.
 
 ## Stand
-Privates Hobbyprojekt, entstanden Ende Dezember 2026 und in mehrstündigen Streams benutzt. Die neuesten Teile, darunter Kanalpunkte, Sprachsteuerung, Untertitel und Privatschutz, sind automatisch getestet, aber noch nicht in einem echten Stream.
+Privates Hobbyprojekt, entstanden Ende Dezember 2026 und in mehrstündigen Streams benutzt. Kanalpunkte und das automatische Neuverbinden mit YouTube haben ihren ersten echten Stream hinter sich. Getestet, aber noch nicht gezielt live erprobt sind Sprachsteuerung, Untertitel und Privatschutz sowie die neuesten Teile: der Filter auf dem eigenen Bildschirm, Alert und Ansage beim Einlösen, die vorab angelegte YouTube-Sendung und die HDR-Sperre.
 
 Entwickelt mit Unterstützung von [Claude Code](https://claude.com/claude-code).
 
