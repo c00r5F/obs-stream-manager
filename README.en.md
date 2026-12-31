@@ -206,8 +206,12 @@ flowchart LR
 - **Six picture filters and six voice effects** for a limited time, plus “First!”, song request and text-to-speech. Each reward can be switched off separately and has its own name, price, text, duration and cooldown.
 - **The filter hits the streamer too.** It covers the real main monitor on top of the running game and is visible on stream at the same time, without being applied twice.
 - **Filters the streamer picks** stay on stream only. Their own monitor remains untouched.
-- **Everyone sees who did it:** an alert appears on stream, and a voice tells the streamer on the headphones.
+- **The sound matches the picture:** while a picture filter is running, game, music and alerts sound like it too. Microphone and Discord stay normal, so people can still understand each other.
+- **Voice effects apply to everyone who talks:** to the microphone and to friends on Discord. They are only heard on stream and in recordings.
+- **Everyone sees and hears who did it:** a large card with its own pictogram appears in the middle of the picture, and a voice announces it on stream.
 - **Demo without a stream** and a stop button
+
+![The card shown on a redemption, next to the reward pictograms](bilder/kanalpunkte.jpg)
 
 <details>
 <summary><b>What happens in the background</b></summary>
@@ -216,6 +220,9 @@ flowchart LR
 - Redemptions arrive over an outgoing connection to Twitch, so nothing on the PC has to be open to the outside.
 - If something fails, viewers get their points back. After a lost connection the program catches up on redemptions up to 2 minutes old and refunds older ones.
 - The monitor is changed by a custom effect in the window manager KWin. It uses the same shader as OBS and has its own clock, so it ends even if the server crashes.
+- The announcement is generated on your own PC, without a cloud. It belongs to the card, so the two stay together even when several redemptions are waiting. Viewers who picked a name with `!ttsname` are called by it.
+- If a lot of redemptions arrive, the voice speaks at most six times a minute. All cards still appear.
+- If the program crashes in the middle of an effect, it cleans up leftover sounds the next time it connects to OBS.
 - If a filter the streamer picked was already on, the redeemed one replaces it for that time. When OBS is capturing the monitor, it leaves out its own filter, which would otherwise be applied on top.
 </details>
 
@@ -237,7 +244,7 @@ Three features, each with its own switch, all off at first:
 - Speech recognition and announcements run on your own PC's processor, without a cloud. A command takes about 75 ms. Nothing is stored.
 - **No triggering in conversation:** “Computer” has to come after a pause at the start of a sentence, and the whole sentence has to be the command.
 - Ending panic mode and ending the stream are deliberately not possible by voice.
-- Before each announcement the program checks whether OBS records that audio output. If so, it stays silent.
+- Before each private announcement the program checks whether OBS records that audio output. If so, it stays silent.
 - With voice control and captions both off, the microphone is not analyzed for this at all.
 </details>
 
@@ -393,7 +400,7 @@ That is about 10,000 lines of code including the control deck, plus more than 30
 A private hobby project, created in late December 2026 and used in streams lasting several hours.
 
 - **Used in real streams:** chat, scenes, YouTube together with Twitch, channel points and the automatic YouTube reconnect
-- **Tested, but not yet proven live:** voice control, captions, privacy guard, the redeemed filter on the streamer's own monitor, alert and announcement for redemptions, the YouTube broadcast created in advance and the HDR lock
+- **Tested, but not yet proven live:** voice control, captions, privacy guard, the redeemed filter on the streamer's own monitor, card, announcement and sound filter for redemptions, the YouTube broadcast created in advance and the HDR lock
 - **Control deck:** scenes, sound, clips, effects and panic have been checked with the real OBS. The moment button in a real stream and the reboot into Windows are still to be tested.
 
 ## Rights

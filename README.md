@@ -206,8 +206,12 @@ flowchart LR
 - **Sechs Bildfilter und sechs Stimmeffekte** auf Zeit, dazu „Erster!“, Songwunsch und Vorlesen. Jede Belohnung lässt sich einzeln abschalten, mit eigenem Namen, Preis, Text, Dauer und Abklingzeit.
 - **Der Filter trifft auch den Streamer.** Er liegt auf dem echten Hauptbildschirm über dem laufenden Spiel und ist zugleich im Stream zu sehen, ohne sich zu verdoppeln.
 - **Selbst gewählte Filter** bleiben dagegen nur im Stream. Der eigene Bildschirm bleibt frei.
-- **Jeder sieht, wer es war:** Im Stream erscheint ein Alert, und eine Stimme sagt es dem Streamer auf dem Kopfhörer.
+- **Der Ton passt zum Bild:** Solange ein Bildfilter läuft, klingen auch Spiel, Musik und Alerts danach. Mikrofon und Discord bleiben normal, damit man sich weiter versteht.
+- **Stimmeffekte gelten für alle, die sprechen:** für das Mikrofon und für die Freunde in Discord. Zu hören sind sie nur im Stream und in Aufnahmen.
+- **Jeder sieht und hört, wer es war:** Eine große Karte mit eigenem Piktogramm erscheint in der Bildmitte, und eine Stimme sagt es im Stream an.
 - **Demo ohne Stream** und ein Stopp-Knopf
+
+![Karte beim Einlösen, daneben die Piktogramme der Belohnungen](bilder/kanalpunkte.jpg)
 
 <details>
 <summary><b>Was im Hintergrund passiert</b></summary>
@@ -216,6 +220,9 @@ flowchart LR
 - Einlösungen kommen über eine ausgehende Verbindung zu Twitch, am PC muss dafür nichts nach außen offen sein.
 - Klappt etwas nicht, gehen die Punkte zurück. Nach einem Verbindungsabbruch holt das Programm Einlösungen bis 2 Minuten nach, ältere gibt es zurück.
 - Den Bildschirm verändert ein eigener Effekt im Fenstermanager KWin. Er nutzt denselben Shader wie OBS und hat eine eigene Uhr, endet also auch, wenn der Server abstürzt.
+- Die Ansage entsteht auf dem eigenen PC, ohne Cloud. Sie gehört fest zur Karte, so passen beide auch dann zusammen, wenn mehrere Einlösungen warten. Wer mit `!ttsname` einen Namen gewählt hat, wird so genannt.
+- Kommen sehr viele Einlösungen, spricht die Stimme höchstens sechsmal pro Minute. Die Karten erscheinen trotzdem alle.
+- Stürzt das Programm mitten in einem Effekt ab, räumt es beim nächsten Verbinden mit OBS hängen gebliebene Klänge auf.
 - War schon ein selbst gewählter Filter an, ersetzt der eingelöste ihn für die Dauer. Filmt OBS gerade den Monitor, lässt es seinen eigenen Filter weg, sonst läge er doppelt darüber.
 </details>
 
@@ -237,7 +244,7 @@ Drei Funktionen mit je einem eigenen Schalter, anfangs alle aus:
 - Spracherkennung und Ansagen laufen auf dem Prozessor des eigenen PCs, ohne Cloud. Ein Befehl braucht rund 75 ms. Es wird nichts gespeichert.
 - **Kein Auslösen im Gespräch:** „Computer“ muss nach einer Pause am Satzanfang stehen, und der ganze Satz muss der Befehl sein.
 - Panik aufheben und Stream beenden gehen absichtlich nicht per Stimme.
-- Vor jeder Ansage prüft das Programm, ob OBS diese Tonausgabe aufnimmt. Wenn ja, bleibt es stumm.
+- Vor jeder privaten Ansage prüft das Programm, ob OBS diese Tonausgabe aufnimmt. Wenn ja, bleibt es stumm.
 - Sind Regie und Untertitel aus, wird das Mikrofon dafür gar nicht ausgewertet.
 </details>
 
@@ -393,7 +400,7 @@ Das sind rund 10.000 Zeilen Code, das Bedienpult eingerechnet, und dazu über 30
 Privates Hobbyprojekt, entstanden Ende Dezember 2026 und in mehrstündigen Streams benutzt.
 
 - **Im echten Stream benutzt:** Chat, Szenen, YouTube zusammen mit Twitch, Kanalpunkte und das automatische Neuverbinden mit YouTube
-- **Getestet, aber noch nicht gezielt live erprobt:** Sprachsteuerung, Untertitel, Privatschutz, der eingelöste Filter auf dem eigenen Bildschirm, Alert und Ansage beim Einlösen, die vorab angelegte YouTube-Sendung und die HDR-Sperre
+- **Getestet, aber noch nicht gezielt live erprobt:** Sprachsteuerung, Untertitel, Privatschutz, der eingelöste Filter auf dem eigenen Bildschirm, Karte, Ansage und Tonfilter beim Einlösen, die vorab angelegte YouTube-Sendung und die HDR-Sperre
 - **Bedienpult:** Szenen, Ton, Clips, Effekte und Panik sind am echten OBS geprüft. Der Moment-Knopf im echten Stream und der Neustart in Windows stehen noch aus.
 
 ## Rechte
