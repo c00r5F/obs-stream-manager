@@ -309,8 +309,6 @@ A retired P40 Pro sits next to the PC, connected only by USB cable, with no acco
 
 ![Control deck with scenes and switches](bilder/pult.jpg)
 
-*The pictures show the state of 30 December, the layout has changed slightly since.*
-
 ### What it can do
 | Page | Contents |
 |---|---|
@@ -325,9 +323,19 @@ A retired P40 Pro sits next to the PC, connected only by USB cable, with no acco
 - **Clips without a stream too:** without OBS, a lightweight recorder takes over, in HDR as well and with the game's sound only. The length ranges from 20 seconds to 5 minutes.
 - **Moments:** timestamps for later editing, also saved as a chapter mark during a stream
 - **The page follows OBS:** when OBS opens, the OBS page appears. When it closes, the system page comes back.
-- **Landscape and portrait,** without scrolling. The phone dims after 2 minutes and goes almost dark after 10.
+- **Landscape and portrait.** In landscape everything fits without scrolling. The phone dims after 2 minutes and goes almost dark after 10.
 
+**Effects,** here with an altered voice and the warning bar at the top:
 ![Picture and voice effects on the control deck](bilder/pult-effekte.jpg)
+
+**Volume on stream:**
+![Five sliders for microphone, game, Discord, browser and Spotify](bilder/pult-lautstaerke.jpg)
+
+**System,** with HDR and Windows locked during the stream:
+![Temperatures, memory and Minecraft server on the control deck](bilder/pult-system.jpg)
+
+**Appearance:** the chosen color applies to the desktop and the deck.
+![Fifteen color palettes and the color of the day](bilder/pult-aussehen.jpg)
 
 ### How the deck works
 ```mermaid

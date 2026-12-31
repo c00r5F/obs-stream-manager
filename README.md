@@ -309,8 +309,6 @@ Ein ausgemustertes P40 Pro steht fest neben dem PC und ist nur per USB-Kabel ver
 
 ![Bedienpult mit Szenen und Schaltern](bilder/pult.jpg)
 
-*Die Bilder zeigen den Stand vom 30. Dezember, die Anordnung hat sich seitdem leicht geändert.*
-
 ### Was es kann
 | Seite | Inhalt |
 |---|---|
@@ -325,9 +323,19 @@ Ein ausgemustertes P40 Pro steht fest neben dem PC und ist nur per USB-Kabel ver
 - **Clips auch ohne Stream:** Ohne OBS nimmt ein sparsamer Recorder auf, auch in HDR und nur mit dem Ton des Spiels. Die Länge reicht von 20 Sekunden bis 5 Minuten.
 - **Momente:** Zeitstempel für den späteren Schnitt, im Stream zugleich als Kapitelmarke
 - **Seite folgt OBS:** Geht OBS auf, erscheint die OBS-Seite. Geht es zu, kommt die Systemseite zurück.
-- **Quer und hochkant,** ohne Scrollen. Nach 2 Minuten dunkelt das Handy ab, nach 10 fast ganz.
+- **Quer und hochkant.** Quer passt alles ohne Scrollen auf den Bildschirm. Nach 2 Minuten dunkelt das Handy ab, nach 10 fast ganz.
 
+**Effekte,** hier mit verstellter Stimme und dem Warnbalken oben:
 ![Auswahl der Bild- und Stimmeffekte auf dem Bedienpult](bilder/pult-effekte.jpg)
+
+**Lautstärke im Stream:**
+![Fünf Regler für Mikrofon, Spiel, Discord, Browser und Spotify](bilder/pult-lautstaerke.jpg)
+
+**System,** HDR und Windows sind während des Streams gesperrt:
+![Temperaturen, Speicher und Minecraft-Server auf dem Bedienpult](bilder/pult-system.jpg)
+
+**Aussehen:** Die gewählte Farbe gilt für den Desktop und das Pult.
+![Fünfzehn Farbpaletten und die Tagesfarbe](bilder/pult-aussehen.jpg)
 
 ### Wie es funktioniert
 ```mermaid
