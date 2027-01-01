@@ -228,6 +228,8 @@ Und bewegt, hier verkürzt:
 - **„Trink was!“** erinnert den Streamer ans Trinken, vorgelesen und als Karte. Ein Klick auf „Getrunken“ bestätigt es im Chat.
 - **Demo ohne Stream** und ein Stopp-Knopf
 
+![Die Karte zu „Trink was!“ mit einem Glas](bilder/trink-was.jpg)
+
 ![Karte beim Einlösen, daneben die Piktogramme der Belohnungen](bilder/kanalpunkte.jpg)
 
 <details>
@@ -315,6 +317,8 @@ Drei Funktionen mit je einem eigenen Schalter, anfangs alle aus:
 - **Moment merken** setzt die Marke 20 Sekunden vor dem Klick, denn man drückt immer zu spät.
 - **Clip speichern** sichert die letzten Sekunden aus OBS.
 - **Hochkant-Videos aus Clips:** Zuschauer klippen ganz normal auf Twitch, auch aus dem VOD. Nach dem Stream holt das Programm die Clips und macht daraus Videos in 1080 × 1920: oben das Spiel, darunter Alert und Avatar. Hochgeladen wird nichts von selbst.
+
+![Links das Streambild, rechts das Hochkant-Video daraus](bilder/hochkant.jpg)
 
 ### Bedienfeld in OBS
 Ein eigenes Dock direkt in OBS: Webcam oder Avatar, Eingaben, Filter mit Stärke, Mikrofon-Effekt, Panik, Clip, Moment, Generalprobe, Vorlesen, Songwünsche, Discord-Ton, letzter Alert, nächstes Lied und die Bestätigung „Getrunken“. Punkte zeigen, ob Twitch, YouTube und Mikrofon laufen.

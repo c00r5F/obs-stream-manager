@@ -228,6 +228,8 @@ And in motion, shortened here:
 - **“Drink something!”** reminds the streamer to drink, read aloud and shown as a card. One click confirms it in the chat.
 - **Demo without a stream** and a stop button
 
+![The “Drink something!” card with a glass](bilder/trink-was.jpg)
+
 ![The card shown on a redemption, next to the reward pictograms](bilder/kanalpunkte.jpg)
 
 <details>
@@ -315,6 +317,8 @@ Three features, each with its own switch, all off at first:
 - **Mark a moment** sets the mark 20 seconds before the click, because you always press too late.
 - **Save clip** keeps the last few seconds from OBS.
 - **Vertical videos from clips:** viewers clip on Twitch as usual, from VODs too. After the stream, the program fetches the clips and turns them into 1080 × 1920 videos: the game on top, alert and avatar below. Nothing is uploaded automatically.
+
+![The stream picture on the left, the vertical video made from it on the right](bilder/hochkant.jpg)
 
 ### Control panel in OBS
 A custom dock right inside OBS: webcam or avatar, inputs, filters with strength, microphone effect, panic, clip, moment, dress rehearsal, text-to-speech, song requests, Discord sound, last alert, next song and confirming a drink. Dots show whether Twitch, YouTube and the microphone are running.
