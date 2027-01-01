@@ -1,7 +1,7 @@
 # Stream-Manager für OBS unter Linux
 
 > [!IMPORTANT]
-> **Transparenz: Der Code dieses Projekts ist zu 100 % von einer KI geschrieben, von Claude (Anthropic) in [Claude Code](https://claude.com/claude-code).** Das gilt für Server, Webseiten, OBS-Plugins, KWin-Effekt, Handy-App und Tests, ebenso für die Texte dieser Seite. Von mir kommen Ideen, Entscheidungen, Geschmack und das Ausprobieren in echten Streams. OBS, Bibliotheken und Sprachmodelle stammen von ihren jeweiligen Entwicklern.
+> **Transparenz: Der Code dieses Projekts ist zu 100 % von einer KI geschrieben, von Claude (Anthropic) in [Claude Code](https://claude.com/claude-code).** Das gilt für Server, Webseiten, OBS-Plugins, KWin-Effekt und Tests, ebenso für die Texte dieser Seite. Von mir kommen Ideen, Entscheidungen, Geschmack und das Ausprobieren in echten Streams. OBS, Bibliotheken und Sprachmodelle stammen von ihren jeweiligen Entwicklern.
 
 *[English version](README.en.md)*
 
@@ -53,9 +53,9 @@ flowchart LR
 **Vom Öffnen bis zum Ende eines Streams:**
 1. **OBS geht auf.** Ein Skript in OBS startet den Server, das Chat-Fenster öffnet sich, und das Handy wechselt auf seine OBS-Seite.
 2. **Der Startcheck** prüft Anmeldungen, Schlüssel und Plugins. Die Generalprobe macht auf Wunsch eine kurze Probeaufnahme.
-3. **Ein Klick auf „Stream starten“.** HDR geht aus, die YouTube-Sendung wird angelegt, das Bild schaltet sich ein wie ein altes Gerät. Twitch und YouTube starten zusammen.
+3. **Ein Klick auf „Stream starten“.** HDR geht aus, die YouTube-Sendung wird angelegt, Twitch und YouTube starten zusammen. Bis beide stabil laufen, sehen die Zuschauer kurz Krisseln und dann ein Testbild mit zweisprachiger Ansage. Dann kommt ein schwarzes Bild mit „AV1“, und der Startbildschirm schaltet sich ein.
 4. **Während des Streams** laufen Chat, Alerts, Kanalpunkte und Songwünsche zusammen. Eine Aufsicht sieht alle 5 Sekunden nach, ob etwas hängt.
-5. **Beenden.** Bild und Musik gehen aus wie bei einem alten Gerät, beide Streams enden, HDR kommt zurück. Mit OBS schließt sich auch der Server.
+5. **Beenden.** Der Ablauf läuft rückwärts: Bild aus, „AV1“, Testbild, Krisseln. Erst danach enden beide Streams, HDR kommt zurück. Mit OBS schließt sich auch der Server.
 
 ## Alle Funktionen
 
@@ -153,16 +153,32 @@ flowchart LR
 - **Getrennt wählbar** für Start, Pause und Ende und für Spiel und Desktop, jeweils mit Stärke
 - **Weitere Klänge:** Schallplatte, Bahnsteig-Durchsage und Ansageband
 - **Umschalten und Ausschalten** wie beim echten Gerät: Der Röhrenfernseher fällt zur Linie zusammen, der Super-8-Film brennt durch, bei Film noir schließt sich die Blende.
+- **Start und Ende wie am Fernseher:** Krisseln, Testbild, schwarzer Eingang mit „AV1“, dann das Bild, am Ende umgekehrt. So geht vom Inhalt nichts verloren, während Twitch und YouTube noch verbinden.
+- **Beginnt immer mit der Startszene,** egal welche Szene gerade offen ist. So ist nie aus Versehen der Desktop zu sehen.
+- **„Please stand by“:** Zum Testbild läuft eine Ansage auf Englisch und Deutsch, mit altem Radioklang und ruhiger Musik. Testbild und Musik sind selbst erzeugt.
+- **Programmzahl** beim Szenenwechsel, drei Sekunden lang in Grün. Die Überwachungskamera zeigt stattdessen Kamera, Raum, Uhrzeit und die echte Signalstärke der Leitung, VHS einen Bandzähler.
 - **Sechs Stimmen fürs Mikrofon:** Lagerhalle, altes Telefon, Funkgerät, Megafon, Radio der Vierziger, leere Halle. Sie sind nur in Stream und Aufnahme zu hören.
 
 ![Die sechs Looks im Vergleich](bilder/filter.jpg)
+
+**Aus- und wieder einschalten,** jeder Look auf seine Art:
+![Animation: sechs Looks schalten aus und wieder ein](bilder/filter-an-aus.webp)
+
+**Streamstart und Streamende,** Schritt für Schritt:
+![Ablauf: Krisseln, Testbild, AV1, Bild, Startszene, am Ende rückwärts](bilder/ablauf.jpg)
+
+Und bewegt, hier verkürzt:
+![Animation: Krisseln, Testbild, AV1, Startbild, dann rückwärts](bilder/start-und-ende.webp)
 
 <details>
 <summary><b>Was im Hintergrund passiert</b></summary>
 
 - Ein eigenes OBS-Plugin berechnet das Bild als Shader und den Ton in C. Gemessen kostet das höchstens etwa 1 ms pro Bild.
-- Der Klick auf „Stream beenden“ wird abgefangen: Erst läuft der Effekt, dann endet der Stream. Ein zweiter Klick beendet sofort, und ohne Antwort des Servers endet der Stream trotzdem.
-- Bleibt das Bild aus irgendeinem Grund schwarz, kommt es nach spätestens 30 Sekunden zurück.
+- Der Klick auf „Stream beenden“ wird abgefangen: Erst läuft der ganze Ablauf, dann endet der Stream. Ein zweiter Klick beendet sofort, und ohne Antwort des Servers endet der Stream trotzdem.
+- Stabil heißt: Twitch sendet fünf Sekunden ohne verlorene Bilder, und YouTube meldet sich als live. Das Testbild wiederholt sich bis dahin und läuft danach noch mindestens 30 Sekunden, damit es auch im YouTube-Video ist. Nach gut vier Minuten geht es in jedem Fall weiter, und ein Knopf überspringt das Warten.
+- Solange kein Bild da ist, hört man nur die Ansage. Mikrofon, Spiel und Musik kommen erst mit dem Startbild. Alerts warten, und Belohnungen sind so lange nicht einlösbar.
+- Die Schrift zeichnet das Plugin aus einer eigenen Pixelschrift, bevor der Look darüberläuft. Deshalb verzerrt sie mit dem Bild.
+- Stürzt der Server mittendrin ab, zeigt das Plugin nach zwei Minuten von selbst wieder das Bild.
 - Der Mikrofon-Effekt ist nach jedem OBS-Start aus, damit niemand versehentlich als Durchsage spricht.
 </details>
 
@@ -203,12 +219,13 @@ flowchart LR
 </details>
 
 ### Kanalpunkte
-- **Sechs Bildfilter und sechs Stimmeffekte** auf Zeit, dazu „Erster!“, Songwunsch und Vorlesen. Jede Belohnung lässt sich einzeln abschalten, mit eigenem Namen, Preis, Text, Dauer und Abklingzeit.
+- **Sechs Bildfilter und sechs Stimmeffekte** auf Zeit, dazu „Trink was!“, „Erster!“, Songwunsch und Vorlesen. Jede Belohnung lässt sich einzeln abschalten, mit eigenem Namen, Preis, Text, Dauer und Abklingzeit.
 - **Der Filter trifft auch den Streamer.** Er liegt auf dem echten Hauptbildschirm über dem laufenden Spiel und ist zugleich im Stream zu sehen, ohne sich zu verdoppeln.
 - **Selbst gewählte Filter** bleiben dagegen nur im Stream. Der eigene Bildschirm bleibt frei.
 - **Der Ton passt zum Bild:** Solange ein Bildfilter läuft, klingen auch Spiel, Musik und Alerts danach. Mikrofon und Discord bleiben normal, damit man sich weiter versteht.
 - **Stimmeffekte gelten für alle, die sprechen:** für das Mikrofon und für die Freunde in Discord. Zu hören sind sie nur im Stream und in Aufnahmen.
 - **Jeder sieht und hört, wer es war:** Eine große Karte mit eigenem Piktogramm erscheint in der Bildmitte, und eine Stimme sagt es im Stream an.
+- **„Trink was!“** erinnert den Streamer ans Trinken, vorgelesen und als Karte. Ein Klick auf „Getrunken“ bestätigt es im Chat.
 - **Demo ohne Stream** und ein Stopp-Knopf
 
 ![Karte beim Einlösen, daneben die Piktogramme der Belohnungen](bilder/kanalpunkte.jpg)
@@ -278,7 +295,7 @@ Drei Funktionen mit je einem eigenen Schalter, anfangs alle aus:
 - Die Probeaufnahme wird wirklich ausgewertet: Bild nicht schwarz, Ton vorhanden, Mikrofon weder zu leise noch übersteuert, keine verlorenen Bilder.
 - Panik schneidet hart um, denn beim Überblenden wäre der Bildschirm noch kurz zu sehen. Der Zustand übersteht auch einen Neustart.
 - Mitten im Stream schaltet die HDR-Sperre nicht um, weil das Bild kurz schwarz werden kann. Dann kommt nur ein Hinweis.
-- Stürzt der Server ab, startet er nach 2 Sekunden neu.
+- Stürzt der Server ab, startet er nach 2 Sekunden neu. Hängt er nur, merkt systemd das nach einer Minute ohne Lebenszeichen und startet ihn ebenfalls neu.
 </details>
 
 ### Privatsphäre
@@ -297,12 +314,17 @@ Drei Funktionen mit je einem eigenen Schalter, anfangs alle aus:
 - **Kapitelmarken** für die YouTube-Beschreibung entstehen nebenbei aus Spielwechseln, Raids und eigenen Momenten. Danach nur noch anpassen und kopieren.
 - **Moment merken** setzt die Marke 20 Sekunden vor dem Klick, denn man drückt immer zu spät.
 - **Clip speichern** sichert die letzten Sekunden aus OBS.
+- **Hochkant-Videos aus Clips:** Zuschauer klippen ganz normal auf Twitch, auch aus dem VOD. Nach dem Stream holt das Programm die Clips und macht daraus Videos in 1080 × 1920: oben das Spiel, darunter Alert und Avatar. Hochgeladen wird nichts von selbst.
 
 ### Bedienfeld in OBS
-Ein eigenes Dock direkt in OBS: Webcam oder Avatar, Eingaben, Filter mit Stärke, Mikrofon-Effekt, Panik, Clip, Moment, Generalprobe, Vorlesen, Songwünsche, Discord-Ton, letzter Alert, nächstes Lied und Stream beenden. Punkte zeigen, ob Twitch, YouTube und Mikrofon laufen.
+Ein eigenes Dock direkt in OBS: Webcam oder Avatar, Eingaben, Filter mit Stärke, Mikrofon-Effekt, Panik, Clip, Moment, Generalprobe, Vorlesen, Songwünsche, Discord-Ton, letzter Alert, nächstes Lied und die Bestätigung „Getrunken“. Punkte zeigen, ob Twitch, YouTube und Mikrofon laufen.
 
 ### Einstellungsseite
-Zwanzig Bereiche in fünf Gruppen: Grundlagen, Hilfe beim Streamen, Mitmachen im Chat, Alerts, Bild und Klang. Fast alles gilt sofort. Mikrofon, Webcam, Szenen und Musikprogramm wählt man aus Listen.
+Zweiundzwanzig Bereiche in sechs Gruppen: Testen, Grundlagen, Hilfe beim Streamen, Mitmachen im Chat, Alerts, Bild und Klang. Fast alles gilt sofort. Mikrofon, Webcam, Szenen und Musikprogramm wählt man aus Listen.
+
+Unter **Ausprobieren** lässt sich fast alles ohne Stream ansehen: Filter auf dem Bildschirm oder in OBS, Start und Ende, jeder Alert. Auch die eigene Stimme mit Effekt ist dort zu hören.
+
+![Bereich Ausprobieren mit Testknöpfen, nach Ort sortiert](bilder/ausprobieren.jpg)
 
 ![Einstellungsseite mit Menü links, Bereich Vorlesen](bilder/einstellungen.jpg)
 
@@ -312,69 +334,19 @@ Zwanzig Bereiche in fünf Gruppen: Grundlagen, Hilfe beim Streamen, Mitmachen im
 - **Wiederherstellen** mit einem Befehl, auch unter anderem Benutzernamen
 
 ## Huawei P40 Pro als Bedienpult
-Ein ausgemustertes P40 Pro steht fest neben dem PC und ist nur per USB-Kabel verbunden, ohne Konten und ohne Cloud. Es steuert den Stream und den PC, ohne dass man das Spiel verlässt.
+Ein ausgemustertes P40 Pro steht neben dem PC und steuert Stream und PC per USB-Kabel, ohne Konten und ohne Cloud: Szenen, Ton, Effekte, Clips und Panik. Alles, was eine Bestätigung braucht, erscheint dort als Pop-up, niemand muss dafür aus dem Spiel.
 
-![Bedienpult mit Szenen und Schaltern](bilder/pult.jpg)
+![Film: „Trink was!“ und zwei Fragen auf dem Handy bestätigen](bilder/pult-popup.webp)
 
-### Was es kann
-| Seite | Inhalt |
-|---|---|
-| **System** | HDR, Temperatur, Last und Verbrauch der Grafikkarte, Prozessor, Speicher, Minecraft-Server, Neustart in Windows |
-| **OBS** | fünf Szenen, Discord im Stream, Lautstärke, Effekte, Cliplänge, Moment, Panik, Avatar oder Webcam. Ist OBS zu, lässt es sich hier starten |
-| **Spiele** | die acht zuletzt gespielten Steam-Spiele, direkt startbar |
-| **Aussehen** | 15 Farbpaletten für den ganzen Desktop und eine Tagesfarbe |
+**➜ [Das Bedienpult hat eine eigene Seite](https://github.com/c00r5F/p40-bedienpult)** mit allen Funktionen, Bildern und dem Weg dorthin.
 
-- **Immer sichtbar:** Uhr, OBS-Status, Temperaturen, „Mikro überall“, „Mikro in OBS“ und „Clip“
-- **Lautstärke:** Regler für Mikrofon, Spiel, Discord, Browser und Musik im Stream. Nur Ziehen ändert etwas, ein Tippen nicht.
-- **Effekte:** sechs Stimmen und sechs Bildfilter mit einem Tipp. Ist die eigene Stimme verstellt, warnt auf jeder Seite ein heller Balken. Ein Tipp darauf schaltet den Effekt aus.
-- **Clips auch ohne Stream:** Ohne OBS nimmt ein sparsamer Recorder auf, auch in HDR und nur mit dem Ton des Spiels. Die Länge reicht von 20 Sekunden bis 5 Minuten.
-- **Momente:** Zeitstempel für den späteren Schnitt, im Stream zugleich als Kapitelmarke
-- **Seite folgt OBS:** Geht OBS auf, erscheint die OBS-Seite. Geht es zu, kommt die Systemseite zurück.
-- **Quer und hochkant.** Quer passt alles ohne Scrollen auf den Bildschirm. Nach 2 Minuten dunkelt das Handy ab, nach 10 fast ganz.
+<details>
+<summary><b>Was im Hintergrund passiert</b></summary>
 
-**Effekte,** hier mit verstellter Stimme und dem Warnbalken oben:
-![Auswahl der Bild- und Stimmeffekte auf dem Bedienpult](bilder/pult-effekte.jpg)
-
-**Lautstärke im Stream:**
-![Fünf Regler für Mikrofon, Spiel, Discord, Browser und Spotify](bilder/pult-lautstaerke.jpg)
-
-**System,** HDR und Windows sind während des Streams gesperrt:
-![Temperaturen, Speicher und Minecraft-Server auf dem Bedienpult](bilder/pult-system.jpg)
-
-**Aussehen:** Die gewählte Farbe gilt für den Desktop und das Pult.
-![Fünfzehn Farbpaletten und die Tagesfarbe](bilder/pult-aussehen.jpg)
-
-### Wie es funktioniert
-```mermaid
-flowchart LR
-  A[Eigene Android-App<br>Vollbild] <-->|USB-Kabel, WebSocket| U[Pult-Server<br>Python auf dem PC]
-  U <--> O[OBS<br>Szenen, Ton, Clips]
-  U <--> P[Stream-Manager<br>Effekte, Panik, Momente]
-  U --> R[Recorder<br>Clips ohne OBS]
-  U --> D[Desktop<br>HDR, Farben, Spiele]
-```
-
-- **Verbindung:** Das Android-Werkzeug `adb` leitet eine Adresse des Handys durch das USB-Kabel zum PC. Die mittlere Antwortzeit liegt bei 3,5 ms, WLAN ist nicht nötig.
-- **App:** Rund 60 Zeilen Java, die nur die Seite des PCs im Vollbild zeigen. Alle anderen Adressen sind gesperrt. Reißt die Verbindung ab, versucht sie es alle 2 Sekunden neu.
-- **Anstecken genügt:** Der Server startet mit dem Desktop, richtet die Verbindung ein und öffnet die App. Beendet sich der Server, geht der Handy-Bildschirm aus.
-- **Echter Zustand statt Vermutung:** Das Pult zeigt, was OBS und der Stream-Manager melden, und prüft nach dem Umschalten, ob es geklappt hat. Kommt ein Tipp nicht durch, steht da „Nicht angekommen“.
-
-### Was im Hintergrund passiert
-- **Nur feste Aktionen:** Das Handy kann keine beliebigen Befehle schicken. Jede Auswahl wird gegen eine Liste geprüft, fremde Webseiten werden abgewiesen.
-- **Schutz vor Versehen:** HDR, Programme, Spiele und Windows brauchen einen langen Druck. Bei laufendem Stream oder laufender Aufnahme sind HDR und der Neustart in Windows gesperrt.
-- **Clips wechseln die Quelle selbst:** Ist OBS zum Streamen offen, kommt der Clip aus OBS mit dem ganzen Stream-Ton, sonst vom Recorder. Geht OBS währenddessen auf, übernimmt es binnen etwa 10 Sekunden.
-- **„Clip gespeichert“** erscheint erst, wenn die Datei wirklich fertig ist.
-- **Falscher Tonkanal:** Landet der Ton eines Spiels nicht im Spielkanal, fragt das Pult nach und ordnet ihn dauerhaft zu.
-- **Ohne Handy:** Der Recorder stoppt nach 10 Minuten von selbst.
-- **Panik mit Rückfallebene:** Antwortet der Stream-Manager nicht, schaltet das Pult selbst auf Pause und das Mikrofon stumm.
-
-### Der Weg dorthin
-1. **Ausgemistet:** 32 vorinstallierte Apps entfernt, ohne Root und mit der Möglichkeit, sie zurückzuholen.
-2. **Kein anderes System:** Huawei gibt die Codes zum Entsperren nicht mehr heraus, also blieb das originale Android.
-3. **Eigene App statt Browser:** Der mitgelieferte Browser verlangte die Zustimmung zur Datensammlung.
-4. **Alte Technik:** Die eingebaute Web-Anzeige entspricht Chromium 88. Neuere CSS-Funktionen fehlen, die Oberfläche kommt ohne sie aus.
-5. **Verlorener erster Tipp:** Nach jedem Neustart verpuffte der erste Knopfdruck. Schuld war die Komprimierung der Verbindung, ohne sie klappt es.
-6. **Bewusst weggelassen:** Chat, Zuschauerzahl, Musiktasten, Bildschirmsperre und das Handy als Webcam
+- Der Stream-Manager stellt eine fertige Liste mit allem bereit, was gerade bestätigt werden will, das Wichtigste zuerst.
+- Das Handy schickt nur Kennung und Wahl zurück. Was dann passiert, entscheidet allein der PC.
+- Bestätigt jemand am PC oder per Stimme, verschwindet das Pop-up von selbst.
+</details>
 
 ## Technik und Tests
 | Teil | Technik |
@@ -385,7 +357,6 @@ flowchart LR
 | Steuerung | obs-websocket, dazu ein Lua-Skript für Start und Überblendungen |
 | Sprache | Parakeet und Silero über sherpa-onnx, Piper für die Ansagen, alles lokal auf dem Prozessor |
 | Bildschirm | KWin-Effekt in C++ für die eingelösten Filter, KWin-Skript für den Privatschutz |
-| Bedienpult | Python-Server, HTML-Oberfläche, Android-App in Java, `adb` über USB |
 | System | Linux, KDE Plasma unter Wayland |
 
 Das sind rund 10.000 Zeilen Code, das Bedienpult eingerechnet, und dazu über 300 automatische Prüfungen. Die Tests laufen gegen nachgebaute Dienste und ein unsichtbares zweites OBS, sie gehen nie live.
@@ -400,8 +371,7 @@ Das sind rund 10.000 Zeilen Code, das Bedienpult eingerechnet, und dazu über 30
 Privates Hobbyprojekt, entstanden Ende Dezember 2026 und in mehrstündigen Streams benutzt.
 
 - **Im echten Stream benutzt:** Chat, Szenen, YouTube zusammen mit Twitch, Kanalpunkte und das automatische Neuverbinden mit YouTube
-- **Getestet, aber noch nicht gezielt live erprobt:** Sprachsteuerung, Untertitel, Privatschutz, der eingelöste Filter auf dem eigenen Bildschirm, Karte, Ansage und Tonfilter beim Einlösen, die vorab angelegte YouTube-Sendung und die HDR-Sperre
-- **Bedienpult:** Szenen, Ton, Clips, Effekte und Panik sind am echten OBS geprüft. Der Moment-Knopf im echten Stream und der Neustart in Windows stehen noch aus.
+- **Getestet, aber noch nicht gezielt live erprobt:** Sprachsteuerung, Untertitel, Privatschutz, der eingelöste Filter auf dem eigenen Bildschirm, Karte, Ansage und Tonfilter beim Einlösen, der Fernseher-Ablauf bei Start und Ende, „Trink was!“, die vorab angelegte YouTube-Sendung und die HDR-Sperre
 
 ## Rechte
 Texte und Bilder dieser Seite: alle Rechte vorbehalten. Twitch, YouTube, Spotify, OBS und Huawei sind Marken ihrer Inhaber, dieses Projekt gehört zu keinem davon. Schrift: Outfit (SIL Open Font License).
