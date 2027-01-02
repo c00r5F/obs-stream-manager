@@ -94,15 +94,17 @@ flowchart LR
 </details>
 
 ### Szenen
-- **Fünf Szenen:** Start, Spiel, Desktop, Pause und Ende
+- **Sechs Szenen:** Start, Spiel, Desktop, iPad, Pause und Ende
 - **Untere Leiste statt Overlay:** Chat, Alerts, Lied, Eingaben und Avatar sitzen unter dem Spiel und verdecken nichts. Wird etwas ausgeblendet, rückt der Rest nach.
 - **Start, Pause und Ende** mit Uhrzeit, Chat, eigenen Texten, wechselnder Infozeile und bewegten oder eigenen Hintergründen
 - **Rückblick am Ende:** Dauer, Nachrichten, Zuschauer, Follower, Subs und Dank
 - **Lied-Anzeige** aus dem laufenden Musikprogramm
 - **Szene folgt dem Spiel:** Startet ein Spiel, wechselt OBS vom Desktop zum Spiel und danach zurück. Wer selbst zum Desktop wechselt, bleibt dort.
-- **Farben und Nebel** frei wählbar
+- **iPad als Zeichenfläche:** Ein Tastenkürzel holt das iPad kabellos in eine eigene Szene, quer oder hochkant in voller Höhe. Chat, Alerts, Lied und Avatar stehen daneben. Ohne iPad ist nur der Nebel zu sehen.
+- **Farben und Nebel** frei wählbar, auch als Hexcode
 
 ![Spielszene mit Chat, Alert, Lied und Avatar im unteren Streifen](bilder/szene-spiel.jpg)
+![iPad-Szene mit einer Zeichnung, rechts Chat, Lied und Avatar](bilder/szene-ipad.jpg)
 ![Endszene mit Zahlen zum Stream](bilder/szene-ende.jpg)
 
 <details>
@@ -111,6 +113,7 @@ flowchart LR
 - Der Nebel ist ein Shader, also ein kleines Programm auf der Grafikkarte, und kein Video.
 - Beim Nachrücken verschiebt der Server die Quellen in OBS in 27 kleinen Schritten, das dauert knapp eine halbe Sekunde.
 - Ob ein Spiel läuft, erkennt das Programm daran, dass es sein Bild an OBS liefert. Das klappt deshalb auch ohne Steam. Start, Pause und Ende verlässt es nie von selbst.
+- **iPad-Bild ohne Aussetzer:** UxPlay empfängt das iPad über AirPlay. Ein eigener Zwischenempfänger bringt den Strom auf eine feste Größe und beliefert OBS ohne Unterbrechung. Direkt verbunden blieb das Bild nach dem Drehen oder Trennen stehen. Bewegt sich auf dem iPad nichts, kommen keine neuen Bilder, deshalb zählt nur, ob die Verbindung noch steht.
 - **Richtige Helligkeit:** Spiele kamen in OBS viel zu hell an, weil eine Helligkeitskurve doppelt angewendet wurde. Ein eigener Filter rechnet sie heraus. Die gemessene Abweichung sank von 52 auf unter 1 von 255 Stufen.
 </details>
 
@@ -375,7 +378,7 @@ Das sind rund 10.000 Zeilen Code, das Bedienpult eingerechnet, und dazu über 30
 Privates Hobbyprojekt, entstanden Ende Dezember 2026 und in mehrstündigen Streams benutzt.
 
 - **Im echten Stream benutzt:** Chat, Szenen, YouTube zusammen mit Twitch, Kanalpunkte und das automatische Neuverbinden mit YouTube
-- **Getestet, aber noch nicht gezielt live erprobt:** Sprachsteuerung, Untertitel, Privatschutz, der eingelöste Filter auf dem eigenen Bildschirm, Karte, Ansage und Tonfilter beim Einlösen, der Fernseher-Ablauf bei Start und Ende, „Trink was!“, die vorab angelegte YouTube-Sendung und die HDR-Sperre
+- **Getestet, aber noch nicht gezielt live erprobt:** Sprachsteuerung, Untertitel, Privatschutz, der eingelöste Filter auf dem eigenen Bildschirm, Karte, Ansage und Tonfilter beim Einlösen, der Fernseher-Ablauf bei Start und Ende, „Trink was!“, die iPad-Szene, die vorab angelegte YouTube-Sendung und die HDR-Sperre
 
 ## Rechte
-Texte und Bilder dieser Seite: alle Rechte vorbehalten. Twitch, YouTube, Spotify, OBS und Huawei sind Marken ihrer Inhaber, dieses Projekt gehört zu keinem davon. Schrift: Outfit (SIL Open Font License).
+Texte und Bilder dieser Seite: alle Rechte vorbehalten. Twitch, YouTube, Spotify, OBS, Huawei, iPad und AirPlay sind Marken ihrer Inhaber, dieses Projekt gehört zu keinem davon. Schrift: Outfit (SIL Open Font License).

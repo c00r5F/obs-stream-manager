@@ -94,15 +94,17 @@ flowchart LR
 </details>
 
 ### Scenes
-- **Five scenes:** Start, Game, Desktop, Break and Ending
+- **Six scenes:** Start, Game, Desktop, iPad, Break and Ending
 - **A lower strip instead of an overlay:** chat, alerts, song, inputs and avatar sit below the game and cover nothing. When one is hidden, the rest moves up.
 - **Start, break and ending** with clock, chat, your own text, a rotating info line and moving or custom backgrounds
 - **Recap at the end:** duration, messages, viewers, followers, subs and thanks
 - **Song display** from the running music player
 - **Scene follows the game:** when a game starts, OBS switches from the desktop to the game, and back afterwards. If you switch to the desktop yourself, it stays there.
-- **Colors and fog** of your choice
+- **iPad as a canvas:** a keyboard shortcut brings the iPad wirelessly into its own scene, at full height in landscape or portrait. Chat, alerts, song and avatar sit next to it. Without the iPad, only the fog is visible.
+- **Colors and fog** of your choice, as a hex code too
 
 ![Game scene with chat, alert, song and avatar in the lower strip](bilder/szene-spiel.jpg)
+![iPad scene with a drawing, chat, song and avatar on the right](bilder/szene-ipad.jpg)
 ![Ending scene with stream statistics](bilder/szene-ende.jpg)
 
 <details>
@@ -111,6 +113,7 @@ flowchart LR
 - The fog is a shader, a small program on the graphics card, not a video.
 - To close gaps, the server moves the OBS sources in 27 small steps, which takes just under half a second.
 - The program knows a game is running because it delivers its picture to OBS, so this works without Steam too. It never leaves Start, Break or Ending by itself.
+- **An iPad picture without dropouts:** UxPlay receives the iPad over AirPlay. A custom relay brings the stream to a fixed size and feeds OBS without interruption. Connected directly, the picture froze after rotating or disconnecting. When nothing moves on the iPad, no new frames arrive, so only the connection itself counts.
 - **Correct brightness:** games looked far too bright in OBS because a brightness curve was applied twice. A custom filter removes it. The measured deviation dropped from 52 to below 1 out of 255 levels.
 </details>
 
@@ -375,7 +378,7 @@ That is about 10,000 lines of code including the control deck, plus more than 30
 A private hobby project, created in late December 2026 and used in streams lasting several hours.
 
 - **Used in real streams:** chat, scenes, YouTube together with Twitch, channel points and the automatic YouTube reconnect
-- **Tested, but not yet proven live:** voice control, captions, privacy guard, the redeemed filter on the streamer's own monitor, card, announcement and sound filter for redemptions, the TV sequence at start and end, “Drink something!”, the YouTube broadcast created in advance and the HDR lock
+- **Tested, but not yet proven live:** voice control, captions, privacy guard, the redeemed filter on the streamer's own monitor, card, announcement and sound filter for redemptions, the TV sequence at start and end, “Drink something!”, the iPad scene, the YouTube broadcast created in advance and the HDR lock
 
 ## Rights
-Text and images on this page: all rights reserved. Twitch, YouTube, Spotify, OBS and Huawei are trademarks of their owners, and this project is not affiliated with any of them. Font: Outfit (SIL Open Font License).
+Text and images on this page: all rights reserved. Twitch, YouTube, Spotify, OBS, Huawei, iPad and AirPlay are trademarks of their owners, and this project is not affiliated with any of them. Font: Outfit (SIL Open Font License).
